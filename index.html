@@ -57,6 +57,7 @@
   --t-akari:#c9741e;
   --t-gear:#9c6b30;
   --t-fusen:#d95f8e;
+  --t-bane:#2e8fa3;
   --bug:#2f5d48;
   --bad:#4b3a4f;
   --warn:#c4472f;
@@ -76,7 +77,7 @@
     --t-iron:#6f8291; --t-rust:#b8603f; --t-mist:#4cbf9b;
     --t-sprout:#5f9e4b; --t-zap:#4a5378; --t-chest:#a8713e; --t-kon:#6f80d4;
     --t-lock:#7d6aa0; --t-botan:#cf6fbe; --t-moegi:#9aab3a; --t-hi:#8a3a26; --t-sora:#62b0e2; --t-egg:#9c8455; --t-gin:#8e8bb8;
-    --t-aka:#dc5a6c; --t-ao:#5a80e0; --t-oshi:#7d9bc0; --t-nawa:#80664a; --t-mizu:#4a9ad6; --t-toki:#4f4a5c; --t-iwa:#8f8578; --t-akari:#e0973a; --t-gear:#c9974f; --t-fusen:#ef8fb4;
+    --t-aka:#dc5a6c; --t-ao:#5a80e0; --t-oshi:#7d9bc0; --t-nawa:#80664a; --t-mizu:#4a9ad6; --t-toki:#4f4a5c; --t-iwa:#8f8578; --t-akari:#e0973a; --t-gear:#c9974f; --t-fusen:#ef8fb4; --t-bane:#5fc3d4;
     --bad:#7a5f80; --warn:#ef7b5f;
     color-scheme:dark;
   }
@@ -90,7 +91,7 @@
   --t-iron:#6f8291; --t-rust:#b8603f; --t-mist:#4cbf9b;
   --t-sprout:#5f9e4b; --t-zap:#4a5378; --t-chest:#a8713e; --t-kon:#6f80d4;
   --t-lock:#7d6aa0; --t-botan:#cf6fbe; --t-moegi:#9aab3a; --t-hi:#8a3a26; --t-sora:#62b0e2; --t-egg:#9c8455; --t-gin:#8e8bb8;
-  --t-aka:#dc5a6c; --t-ao:#5a80e0; --t-oshi:#7d9bc0; --t-nawa:#80664a; --t-mizu:#4a9ad6; --t-toki:#4f4a5c; --t-iwa:#8f8578; --t-akari:#e0973a; --t-gear:#c9974f; --t-fusen:#ef8fb4;
+  --t-aka:#dc5a6c; --t-ao:#5a80e0; --t-oshi:#7d9bc0; --t-nawa:#80664a; --t-mizu:#4a9ad6; --t-toki:#4f4a5c; --t-iwa:#8f8578; --t-akari:#e0973a; --t-gear:#c9974f; --t-fusen:#ef8fb4; --t-bane:#5fc3d4;
   --bad:#7a5f80; --warn:#ef7b5f;
   color-scheme:dark;
 }
@@ -228,6 +229,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 .cap.lamp{background:var(--t-akari);color:#fff;border-radius:3px}
 .cap.gear{background:var(--t-gear);color:#fff;border-radius:3px}
 .cap.fusen{background:var(--t-fusen);color:#fff;border-radius:50% 50% 50% 50%/60% 60% 40% 40%}
+.cap.bane{background:var(--t-bane);color:#fff;border-radius:3px}
 .cap.firefly{background:radial-gradient(circle at 50% 60%,#e9f59a 0 3px,rgba(220,240,120,.4) 5px,#0b1020 9px);border-radius:3px}
 .cap.bat{background:#3a3348;color:#f2efe6;border-radius:3px}
 .cap.night{background:linear-gradient(transparent 3px,var(--t-sora) 3px 5px,transparent 5px 8px,var(--t-sora) 8px 10px,transparent 10px);border-radius:3px}
@@ -400,6 +402,7 @@ img{max-width:100%}
                 <li data-from="601"><span class="cap lamp">灯</span>{灯|あか}り。1{回|かい}で{割|わ}れる。{夜|よる}のステージで、{窓|まど}やろうそくの{火|ひ}になって{光|ひか}っている</li>
                 <li data-from="617"><span class="cap gear">歯</span>{歯車|はぐるま}。{割|わ}れず、{割|わ}らなくてもクリアできる。ボールか{光|ひかり}が{当|あ}たるたびに、まわり8マスのタイルが{時計|とけい}{回|まわ}りに1つずれる。ずれるのはタイルのあるマスだけで、{鉄|てつ}や{錠|じょう}、{落|お}ちるタイルなどは{動|うご}かない。{爆風|ばくふう}では{回|まわ}らない</li>
                 <li data-from="633"><span class="cap fusen">風</span>{風船|ふうせん}。1{回|かい}で{割|わ}れる。{上|うえ}のタイルが{割|わ}れて{上|うえ}が{空|あ}くと、{少|すこ}しゆれてから{上|うえ}へ{浮|う}いていき、いちばん{上|うえ}の{行|ぎょう}か、{上|うえ}のタイルにつかえると{止|と}まる。{下|した}のタイルを{先|さき}に{割|わ}っても、{上|うえ}がふさがっているあいだは{動|うご}かない</li>
+                <li data-from="649"><span class="cap bane">弾</span>ばね。{割|わ}れず、{割|わ}らなくてもクリアできる。ボールが{当|あ}たると、そのボールが3{秒|びょう}のあいだ{速|はや}くなる（アイテムの「{速|はや}」とちがって、そのボールだけ）。{当|あ}てるたびに、3{秒|びょう}を{数|かぞ}えなおす。{爆風|ばくふう}では{何|なに}も{起|お}きない</li>
               </ul>
             </div>
             <div class="section group">
@@ -621,6 +624,12 @@ img{max-width:100%}
               </ul>
             </div>
             <div class="section group">
+              <p class="sub">ステージ649から（ばね）</p>
+              <ul class="items one">
+                <li data-from="649"><span class="cap bane">弾</span>ばねは{割|わ}れないタイルです。ボールが{当|あ}たると、そのボールだけが3{秒|びょう}のあいだ{速|はや}くなります</li>
+              </ul>
+            </div>
+            <div class="section group">
               <p class="sub">ステージ500の{虫|むし}たち</p>
               <ul class="items one">
                 <li data-from="500"><span class="cap king">王</span>{虫|むし}KING（たまごを{産|う}む）、{虫|むし}QUEEN（{逃|に}げるタイルを{投|な}げる。{下|した}に{盾|たて}がある）、{虫|むし}KINGと{虫|むし}QUEENの2{匹|ひき}いっしょ（2{匹|ひき}とも{落|お}ちるタイルを{投|な}げる）、{虫|むし}JOKERの{順|じゅん}に{出|で}てくる。どれもボールか{光|ひかり}を12{回|かい}{当|あ}てると、やっつけられる。タイルは{全部|ぜんぶ}{割|わ}らなくてよい</li>
@@ -749,6 +758,8 @@ const TIMER_T = 3;
 const ROCK_WAIT = 0.5, ROCK_STEP = 0.08;
 // 風船：上のマスが空いてから浮きはじめるまでの秒数（そのあいだゆれる）と、浮いているあいだ1マス上る秒数
 const BALLOON_WAIT = 0.35, BALLOON_STEP = 0.1;
+// ばね：当たったボールが SPRING_T 秒のあいだ SPRING_K 倍の速さになる（そのボールだけ。アイテムの「速」とちがい、ほかのボールは速くならない）
+const SPRING_T = 2, SPRING_K = 1.2;
 // 水：流れ落ちる速さ。底や鉄に着いてから、流れが残る秒数（そのあいだは横に走る火を消す）と、消えていく秒数
 const WATER_V = 320, WATER_LAST = 1.2, WATER_FADE = 0.5;
 // 運ぶ虫：運ぶ間隔、1面で運ぶ数、飛ぶ速さ。残りのタイルがこの数以下になったら運ばない
@@ -858,7 +869,7 @@ const TINTS = {R: 't-sango', Y: 't-yamabuki', G: 't-wakakusa', A: 't-asagi', B: 
 const POINTS = {1: 10, 2: 30, 3: 60};
 // 数字でない字のタイルの硬さ
 const TILE_HP = {'*': 1, '#': 1, r: 2, R: 3, v: 2, z: 3, t: 2, B: 3, V: 3, '?': 2, k: 1, L: 2, m: 1, J: 2, M: 2, g: 2, p: 1, P: 1, f: 1, e: 1,
-  '<': 2, '>': 2, u: 1, n: 1, '[': 3, ']': 3, N: 1, y: 2, a: 1, d: 2, s: 1, S: 1, '+': 1, '-': 1, h: 1, c: 2, i: 1, '~': 1, W: 1, T: 1, '@': 1, C: 1, l: 1, q: 1, b: 1};
+  '<': 2, '>': 2, u: 1, n: 1, '[': 3, ']': 3, N: 1, y: 2, a: 1, d: 2, s: 1, S: 1, '+': 1, '-': 1, h: 1, c: 2, i: 1, '~': 1, W: 1, T: 1, '@': 1, C: 1, l: 1, q: 1, b: 1, j: 1};
 const GOLD = {top: '#f6dc78', bottom: '#b8860b', ink: '#3d2b00', text: '#b07d0a'};
 // 金のタイルが続けて割れたとき、「きんの タイル」の知らせと音を次に出すまでの秒数
 const GOLD_GAP = 0.6;
@@ -926,6 +937,8 @@ const STICK_PACE = {slow: 360, normal: 480, fast: 600};
 //    動く行・動く列のタイルは回さない。タイルの硬さ・色・状態は、タイルといっしょに移る。動く行・動く列には置かない）
 // b: 風船（633面から。1回。上のマスが空くと、BALLOON_WAIT 秒ゆれてから上へ浮いていく。いちばん上の行か、上のタイルにつかえると止まる。
 //    岩の逆の動き。置くときは、真上にタイルを置く（真上が空いていると、はじめから浮いて絵が変わってしまう）。動く行・動く列には置かない）
+// j: ばね（649面から。割れない。クリアの数に入らない。ボールが当たると、そのボールが SPRING_T 秒のあいだ SPRING_K 倍の速さになる。
+//    当てるたびに数えなおす。爆風では何も起きない。光にはボールがないので、音が鳴るだけ。動く行・動く列には置かない）
 // + / -: 赤い壁 / 青い壁（割れない。クリアの数に入らない。はじめは + が出ていて、- が引っこんでいる。出ている壁は鉄と同じくはね返し、爆風・霧でも変わらない。
 //    引っこんでいる壁は、ボール・光・火が通りぬける。スイッチのない面には置かない。動く行・動く列には置かない。
 //    壁で囲んだタイルは、スイッチを当てれば割りに行けるようにする（スイッチを壁で囲まない））
@@ -2487,6 +2500,38 @@ const STAGES7 = [
   {rows: ['...llll...','..llllll..','..llllll..','...llll...','2222..2222','.22222222.','..2...2...','.22222222.','2222..2222','..g....g..'],
    tint: ['..........','..........','..........','..........','SSSS..SSSS','.SSSSSSSS.','..S...S...','.SSSSSSSS.','SSSS..SSSS','..........'],
    night: true, firefly: 3, bat: 4},
+  // トランポリン（マットのまわりのばねに当たると、ボールが速くなる。スズメ2羽）
+  {rows: ['.33333333.','3j111111j3','3112222113','3112222113','3j111111j3','.33333333.','..2....2..','..2....2..','..g.33.g..'],
+   tint: ['.KKKKKKKK.','K.SSSSSS.K','K.SAAAAS.K','K.SAAAAS.K','K.SSSSSS.K','.KKKKKKKK.','..K....K..','..K....K..','..........'],
+   sparrow: 2},
+  // ソファ（座面の下にばね。スズメ2羽）
+  {rows: ['.22....22.','.22222222.','.21111112.','.222.22221','2211111122','2111111112','.22jjjj22.','.22222222.','..2....2..','..g.22.g..'],
+   tint: ['.PP....PP.','.PPPPPPPP.','.PPPPPPPP.','.PPP.PPPP.','PPPPPPPPPP','PPPPPPPPPP','..........','.KKKKKKKK.','..K....K..','..........'],
+   sparrow: 2},
+  // 洗濯ばさみ（真ん中の金具がばね。スズメ2羽）
+  {rows: ['.33....33.','.33....33.','.22....22.','..2j22j2..','..211112..','.22111122.','.22111122.','.22111122.','.22222222.','..222222..','..g...2...'],
+   tint: ['.KK....KK.','.KK....KK.','.KK....KK.','..K....K..','..SSSSSS..','.SSSSSSSS.','.SSAAAASS.','.SSSSSSSS.','.SSAAAASS.','..SSSSSS..','..........'],
+   sparrow: 2},
+  // ばね秤（文字盤の中にばね。スズメ2羽）
+  {rows: ['...2222...','..233332..','..21jj12..','..222222..','...2222...','....22....','....22....','....2..2..','..2222222.','.222222222','..g.3332..'],
+   tint: ['...KKKK...','..KKKKKK..','..K....K..','..KKKKKK..','...KKKK...','....KK....','....KK....','....K..K..','..KKKKKKK.','.KKKKKKKKK','..........'],
+   sparrow: 2},
+  // ホッチキス（後ろのちょうつがいがばね。スズメ2羽）
+  {rows: ['....33333.','..22333322','..3333333j','..3......3','..3.......','..2333332.','..2233322.','...2333...','..2211122.','..233332..','..g.33.g..'],
+   tint: ['....RRRRR.','..RRRRRRRR','..RRRRRRR.','..R......R','..R.......','..KKKKKKK.','..KKKKKK..','...SSSS...','..SSSSSSS.','..KKKKKK..','..........'],
+   sparrow: 2},
+  // スプリングノート（左のリングがばね。スズメ2羽）
+  {rows: ['..2333332.','..2111112.','..2333332.','.j.211112.','..2111112.','....21112.','..2111112.','.j...2112.','..2222222.','..2333332.','..g....2..'],
+   tint: ['..BBBBBBB.','..........','..BBBBBBB.','..........','..BBBBBBB.','..........','..BBBBBBB.','..........','..BBBBBBB.','..BBBBBBB.','..........'],
+   sparrow: 2},
+  // 公園のバネ馬（夜の面。ホタル2匹。街灯が灯り）
+  {rows: ['...22....l','..2222...2','..2.2112.2','.221111122','.211111112','..2.33.2.2','...2111..2','....jj...2','....22...2','...3333...','..22222...'],
+   tint: ['...KK.....','..KKKK...K','..K.KKKK.K','.KKKKKKKKK','.KKKKKKKKK','..K.KK.K.K','...KKKK..K','.........K','.........K','...KKKK...','..........'],
+   night: true, firefly: 2},
+  // 坂道を下るスリンキー（夜の面。ホタル3匹。星が灯り）
+  {rows: ['.l...l....','..........','333.......','2112......','22jj2.....','221111....','2211112...','22111122..','222222222.','2222222222','..2.222...'],
+   tint: ['..........','..........','AA........','AAAA......','AA..A.....','AAAAAA....','AAAAAAA...','AAAA..AA..','AAAAAAAAA.','AAAAAAAAAA','..........'],
+   night: true, firefly: 3},
 ];
 
 // pop は盤面に出る字。盤面にはふりがなを付けられないので ひらがなで書く
@@ -2623,6 +2668,8 @@ const INTROS = {
         text: 'ステージ632までは、{新|あたら}しいものは{出|で}てきません。{導火線|どうかせん}や{水|みず}、{時限爆弾|じげんばくだん}、カラスといった6{周目|しゅうめ}のものと、{灯|あか}りや{歯車|はぐるま}、{夜風|よかぜ}といった7{周目|しゅうめ}のものを{組|く}み{合|あ}わせたステージです。'},
   641: {eyebrow: 'ステージ 641 から', title: 'コウモリ',
         text: 'コウモリが{飛|と}んできて、タイルの{下|した}にぶら{下|さ}がります。ぶら{下|さ}がっているタイルは{割|わ}れません。ボールが{近|ちか}くを{通|とお}ると、{群|む}れでいっせいに{飛|と}び{立|た}って、{別|べつ}のタイルへ{移|うつ}ります。{飛|と}んでいるコウモリは、ボールをはね{返|かえ}します。'},
+  649: {eyebrow: 'ステージ 649 から', title: 'ばね',
+        text: 'ばねは{割|わ}れません。ボールが{当|あ}たると、そのボールが3{秒|びょう}のあいだ{速|はや}くなります。{速|はや}いボールはタイルをたくさん{割|わ}れますが、{板|いた}で{受|う}けるのも{難|むずか}しくなります。{当|あ}てるたびに、3{秒|びょう}を{数|かぞ}えなおします。'},
   633: {eyebrow: 'ステージ 633 から', title: '{風船|ふうせん}',
         text: '{風船|ふうせん}のタイルは1{回|かい}で{割|わ}れます。{上|うえ}のタイルが{割|わ}れて{上|うえ}が{空|あ}くと、{少|すこ}しゆれてから{上|うえ}へ{浮|う}いていきます。いちばん{上|うえ}の{行|ぎょう}か、{上|うえ}のタイルにつかえると{止|と}まります。ねらうタイルが{下|した}へ{下|お}りてくる{前|まえ}に、{風船|ふうせん}を{上|うえ}へ{逃|に}がしてしまうこともあるので、{割|わ}る{順番|じゅんばん}に{気|き}をつけてください。'},
   501: {eyebrow: 'ステージ 501 から', title: 'ボーナスステージ',
@@ -2648,6 +2695,7 @@ const STORY = {
   616: () => 'どこかで、大きな{歯車|はぐるま}が{回|まわ}る{音|おと}がしました。',
   632: () => '{空|そら}から、{風船|ふうせん}が{降|ふ}ってきました。',
   640: () => '{暗|くら}いところで、はねの{音|おと}がしました。',
+  648: () => 'どこかで、ばねのはねる{音|おと}がしました。',
 };
 
 const $ = id => document.getElementById(id);
@@ -2742,7 +2790,7 @@ const hidden = b => (b.blink || b.wall > 0) && !b.shown;
 const guards = (b, ox, oy, by) => b.shield && ox >= oy && by > b.y + b.h / 2;
 // 仕掛けのない、ふつうのタイルか（かためる虫はこれだけをかたくする）
 const plain = b => b.hp > 0 && !b.gold && !b.bomb && !b.iron && !b.rust && !b.regen && !b.sprout && !b.wither &&
-  !b.zap && !b.chest && !b.key && !b.lock && !b.blink && !b.shield && !b.twin && !b.fire && !b.egg && !b.arrow && !b.back && !b.runner && !b.fork && !b.mesh && !b.faller && !b.push && !b.chain && !b.fuse && !b.water && !b.lamp && !b.gear && !b.balloon;
+  !b.zap && !b.chest && !b.key && !b.lock && !b.blink && !b.shield && !b.twin && !b.fire && !b.egg && !b.arrow && !b.back && !b.runner && !b.fork && !b.mesh && !b.faller && !b.push && !b.chain && !b.fuse && !b.water && !b.lamp && !b.gear && !b.balloon && !b.spring;
 const comboBonus = c => c % 5 ? 0 : c === 5 ? 100 : c === 10 ? 300 : c === 15 ? 500 : c === 20 ? 800 : 1000;
 
 const S = {
@@ -2769,7 +2817,7 @@ function readColors(){
   const cs = getComputedStyle(document.documentElement);
   ['board','grout','ink','muted','panel','line','paddle','ball','on-tile','on-yamabuki','bad','warn',
    't-ai','t-asagi','t-yamabuki','t-sango','t-wakakusa','t-life','t-hard','t-bomb','t-fuji','t-kurumi','t-nibi','t-iron','t-rust','t-mist',
-   't-sprout','t-zap','t-chest','t-kon','t-lock','t-botan','t-moegi','t-hi','t-sora','t-egg','t-gin','t-aka','t-ao','t-oshi','t-nawa','t-mizu','t-toki','t-iwa','t-akari','t-gear','t-fusen','bug']
+   't-sprout','t-zap','t-chest','t-kon','t-lock','t-botan','t-moegi','t-hi','t-sora','t-egg','t-gin','t-aka','t-ao','t-oshi','t-nawa','t-mizu','t-toki','t-iwa','t-akari','t-gear','t-fusen','t-bane','bug']
     .forEach(k => { C[k] = cs.getPropertyValue('--' + k).trim(); });
 }
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', readColors);
@@ -2861,6 +2909,7 @@ function sfx(name, arg){
     case 'lamp':   tone(660, 0.25, 'sine', 0.04, 990); tone(1320, 0.3, 'sine', 0.02, null, 0.08); break;
     case 'gear':   tone(240, 0.08, 'square', 0.04, 160); tone(720, 0.06, 'square', 0.025, null, 0.05); tone(180, 0.07, 'square', 0.03, 120, 0.1); break;
     case 'fusen':  tone(520, 0.09, 'sine', 0.03, 780); break;
+    case 'bane':   tone(160, 0.16, 'sine', 0.06, 760); tone(760, 0.1, 'sine', 0.03, 1180, 0.1); break;
     case 'water':  tone(700, 0.3, 'sine', 0.04, 240); tone(1200, 0.12, 'sine', 0.02, 500, 0.05); break;
     case 'douse':  tone(2400, 0.16, 'sawtooth', 0.01, 900); break;
     case 'fire':   tone(220, 0.32, 'sawtooth', 0.03, 560); tone(1600, 0.26, 'triangle', 0.02, 700, 0.03); break;
@@ -2930,7 +2979,7 @@ function makeBrick(r, c, hp, bomb){
     sprout: false, sproutT: 0, sproutN: 0, wither: false, zap: false, chest: false, big: false,
     key: false, lock: false, blink: false, shown: true,
     shield: false, twin: false, pair: 0, lit: 0, fire: false, carried: false, egg: false, eggT: 0, arrow: 0, back: false, fork: false, mesh: false, faller: false, fallT: FALL_WAIT,
-    runner: false, flee: 0, fleeT: 0, sx: 0, sy: 0, slideT: 0, toggle: false, wall: 0, push: false, chain: false, tube: false, fuse: false, burning: false, water: false, wet: false, timer: false, tick: 0, rock: false, rolling: false, cannon: false, fired: false, lamp: false, gear: false, balloon: false, floatT: BALLOON_WAIT
+    runner: false, flee: 0, fleeT: 0, sx: 0, sy: 0, slideT: 0, toggle: false, wall: 0, push: false, chain: false, tube: false, fuse: false, burning: false, water: false, wet: false, timer: false, tick: 0, rock: false, rolling: false, cannon: false, fired: false, lamp: false, gear: false, balloon: false, spring: false, floatT: BALLOON_WAIT
   };
 }
 function buildStage(n){
@@ -2969,8 +3018,10 @@ function buildStage(n){
       // 歯車も、鉄と同じく割れずにクリアの数に入らない（爆風でも回らないところだけ、damage で分ける）
       b.gear = ch === 'q';
       b.balloon = ch === 'b';
+      // ばねも、鉄と同じく割れずにクリアの数に入らない（爆風でも何も起きないところだけ、damage で分ける）
+      b.spring = ch === 'j';
       b.fallT = b.rock ? ROCK_WAIT : FALL_WAIT;
-      b.iron = ch === '#' || b.toggle || b.wall > 0 || b.tube || b.rock || b.cannon || b.gear;
+      b.iron = ch === '#' || b.toggle || b.wall > 0 || b.tube || b.rock || b.cannon || b.gear || b.spring;
       b.shown = b.wall !== 2;
       b.regen = ch === 'r' || ch === 'R';
       b.sprout = ch === 'v' || ch === 'V';
@@ -3027,7 +3078,7 @@ function buildStage(n){
     for (const b of list) if ((def.gold[b.row] || '')[b.col] === '$') b.gold = true;
   } else if (Math.random() < 0.35) {
     const cands = list.filter(b => b.max <= 2 && !b.bomb && !b.iron && !b.regen && !b.sprout && !b.chest && !b.key && !b.lock && !b.blink &&
-      !b.shield && !b.twin && !b.fire && !b.egg && !b.arrow && !b.back && !b.runner && !b.fork && !b.mesh && !b.faller && !b.push && !b.chain && !b.fuse && !b.water && !b.lamp && !b.gear && !b.balloon);
+      !b.shield && !b.twin && !b.fire && !b.egg && !b.arrow && !b.back && !b.runner && !b.fork && !b.mesh && !b.faller && !b.push && !b.chain && !b.fuse && !b.water && !b.lamp && !b.gear && !b.balloon && !b.spring);
     if (cands.length) cands[Math.floor(Math.random() * cands.length)].gold = true;
   }
   S.rowMove = {};
@@ -4575,7 +4626,7 @@ function updateItems(dt){
 
 function soften(br){
   // 閉じた錠・スイッチ・壁・筒には効かない
-  if (br.lock || br.toggle || br.wall || br.tube || br.rock || br.cannon || br.gear) return;
+  if (br.lock || br.toggle || br.wall || br.tube || br.rock || br.cannon || br.gear || br.spring) return;
   br.regen = false;
   if (br.shield) {
     // 盾は外れるだけで、やわらかくはならない
@@ -4838,7 +4889,7 @@ function addCrack(br){
   br.cracks.push(pts);
 }
 function tileColor(br){
-  return br.gold ? GOLD.bottom : br.balloon ? C['t-fusen'] : br.gear ? C['t-gear'] : br.push ? C['t-oshi'] : br.toggle || br.tube || br.cannon ? C['t-iron'] : br.wall ? C[br.wall === 1 ? 't-aka' : 't-ao'] : br.iron ? C['t-iron'] : br.rust ? C['t-rust'] : br.bomb ? C[br.timer ? 't-toki' : 't-bomb']
+  return br.gold ? GOLD.bottom : br.balloon ? C['t-fusen'] : br.spring ? C['t-bane'] : br.gear ? C['t-gear'] : br.push ? C['t-oshi'] : br.toggle || br.tube || br.cannon ? C['t-iron'] : br.wall ? C[br.wall === 1 ? 't-aka' : 't-ao'] : br.iron ? C['t-iron'] : br.rust ? C['t-rust'] : br.bomb ? C[br.timer ? 't-toki' : 't-bomb']
     : br.sprout ? C['t-sprout'] : br.wither ? C['t-nibi'] : br.zap ? C['t-zap'] : br.chest ? C['t-chest']
     : br.lock ? C['t-lock'] : br.key ? C['t-fuji'] : br.fire ? C[br.wet ? 't-nibi' : 't-hi'] : br.twin ? C[br.pair ? 't-moegi' : 't-botan'] : br.egg ? C['t-egg']
     : br.arrow ? C['t-kon'] : br.back ? C['t-sora'] : br.runner ? C['t-life'] : br.fork ? C['t-mist'] : br.mesh ? C['t-chest'] : br.faller ? C['t-kurumi'] : br.fuse ? C[br.wet ? 't-nibi' : 't-nawa'] : br.water ? C['t-mizu'] : br.lamp ? C['t-akari'] : br.max === 3 ? C['t-hard'] : C[br.color];
@@ -4860,6 +4911,13 @@ function shatter(br){
 // 灯り：割れると、灯りの音を鳴らす
 function lightUp(br){
   sfx('lamp');
+}
+// ばね：ボールが当たると、そのボールが SPRING_T 秒のあいだ速くなる。ばね自体は割れない
+// 速さはボールごとに持つ（b.boostT）。physics では、そのボールの進む量だけを SPRING_K 倍にする
+function bounceSpring(br, b){
+  if (b) b.boostT = SPRING_T;
+  br.flash = 0.12;
+  S.pops.push({x: br.x + br.w / 2, y: br.y + br.h / 2 + 20, text: 'はやい', t: 0});
 }
 // 歯車：当てるたびに、まわり8マスのタイルが時計回りに1つずれる。歯車自体は割れない
 // ずれるのはタイルのあるマスだけ（空きマスの位置は変わらないので、面の形は変わらない）
@@ -4904,6 +4962,8 @@ function damage(br, full, blast){
   if (br.wall || br.tube || br.rock || br.cannon) { sfx(br.rock ? 'rock' : 'iron'); return; }
   // 歯車は割れない。当てるたびにまわりが回る（爆風では回らない）
   if (br.gear) { if (!blast) rotateGear(br); else sfx('iron'); return; }
+  // ばねは割れない。ボールが当たったときは hitBricks で bounceSpring を呼ぶ（ここでは音だけ）
+  if (br.spring) { sfx(blast ? 'iron' : 'bane'); return; }
   // 閉じた錠は爆風でも壊れない。鉄は爆風でだけ壊れる
   if (br.lock) { sfx('lock'); return; }
   if (br.iron && !blast) { sfx('iron'); return; }
@@ -5215,6 +5275,7 @@ function hitBricks(b){
     // 鉄や閉じた錠、盾に当たっても速くはしない
     if (!solid(br) && !guarded) S.speed = Math.min(S.speed + 1.5, (baseSpeed(S.stage) + 90) * speedK(S.stage));
     normalizeBall(b);
+    if (br.spring) bounceSpring(br, b);
     if (br.zap) dropBolt(br);
     if (br.fork) forkBall(b);
     if (guarded) { br.flash = 0.12; sfx('shield'); }
@@ -5293,7 +5354,7 @@ function shootBall(b){
 function forkBall(b){
   if (S.balls.length >= maxBalls()) return;
   const ang = Math.atan2(b.vx, -b.vy), sp = Math.hypot(b.vx, b.vy);
-  const nb = {x: b.x, y: b.y, vx: sp * Math.sin(ang + FORK_TURN), vy: -sp * Math.cos(ang + FORK_TURN), idle: 0, warpT: b.warpT || 0};
+  const nb = {x: b.x, y: b.y, vx: sp * Math.sin(ang + FORK_TURN), vy: -sp * Math.cos(ang + FORK_TURN), idle: 0, warpT: b.warpT || 0, boostT: b.boostT || 0};
   b.vx = sp * Math.sin(ang - FORK_TURN); b.vy = -sp * Math.cos(ang - FORK_TURN);
   normalizeBall(b);
   normalizeBall(nb);
@@ -5413,7 +5474,6 @@ function releaseAll(){
   if (any) ui();
 }
 function physics(dt){
-  const f = S.slowT > 0 ? 0.68 : S.fastT > 0 ? 1.3 : 1;
   const p = S.paddle, R = S.ballR;
   for (let bi = S.balls.length - 1; bi >= 0; bi--) {
     const b = S.balls[bi];
@@ -5435,6 +5495,9 @@ function physics(dt){
       continue;
     }
     if (b.tubeCool > 0) b.tubeCool = Math.max(0, b.tubeCool - dt);
+    if (b.boostT > 0) b.boostT = Math.max(0, b.boostT - dt);
+    // ばねで速くなっているボールは、そのボールだけ速い（「遅」「速」のアイテムより先に見る）
+    const f = b.boostT > 0 ? SPRING_K : S.slowT > 0 ? 0.68 : S.fastT > 0 ? 1.3 : 1;
     if (b.warpT > 0) b.warpT = Math.max(0, b.warpT - dt);
     b.idle = (b.idle || 0) + dt;
     if (b.idle >= LOOP_T) { b.idle = 0; turnBall(b); }
@@ -6137,6 +6200,20 @@ function drawTile(br){
       ctx.beginPath(); ctx.arc(cx, cy, 2.4, 0, Math.PI * 2); ctx.fill();
     }
     tileGlyph(br, '歯', C['on-tile']);
+  } else if (br.spring) {
+    // ばねのコイル：字のまわりに、横向きのジグザグを描く
+    tileGlyph(br, '弾', C['on-tile']);
+    ctx.strokeStyle = 'rgba(255,255,255,.75)';
+    ctx.lineWidth = 1.1;
+    const cx = x + w / 2, n = 4, zw = w * 0.36;
+    for (const yy of [y + 3.2, y + h - 3.2]) {
+      ctx.beginPath();
+      for (let i = 0; i <= n * 2; i++) {
+        const px = cx - zw + (zw * 2) * i / (n * 2), py = yy + (i % 2 ? 1.4 : -1.4);
+        i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+      }
+      ctx.stroke();
+    }
   } else if (br.timer) {
     // 数えはじめる前は「時」、数えているあいだは残りの秒。数えているあいだは赤く点滅する
     if (br.tick > 0) {

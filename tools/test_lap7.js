@@ -1,6 +1,6 @@
 // 7周目（601面から）の動きを確かめる。使い方：node tools/test_lap7.js 写しのフォルダ（tools/make_test_page.py で作ったもの）
 // 周の決まり（601面から7周目・下りる速さ）、600面から601面へのつながりと601面の前の説明、
-// 夜の面（夜風・スズメとカラスを出さない）と灯り（l）、ホタル（609面から）、歯車（q。617面から。当てるとまわり8マスが時計回りにずれる）と風船（b。633面から。上が空くと浮いていく）とコウモリ（641面から。タイルの下にぶら下がり、群れで飛び、飛んでいるあいだはボールをはね返す）を試す
+// 夜の面（夜風・スズメとカラスを出さない）と灯り（l）、ホタル（609面から）、歯車（q。617面から。当てるとまわり8マスが時計回りにずれる）と風船（b。633面から。上が空くと浮いていく）とコウモリ（641面から。タイルの下にぶら下がり、群れで飛び、飛んでいるあいだはボールをはね返す）とばね（j。649面から。割れず、当てたボールが数秒だけ速くなる）を試す
 // 面の形を前提にしているので、601面を作り直したときは、ここも合わせて直す。NG が出なければよい
 const { chromium } = require('playwright');
 (async () => {
@@ -247,6 +247,41 @@ const { chromium } = require('playwright');
       let drew = true;
       try { T.startGame(641); T.draw(); } catch (e) { drew = false; }
       ok(drew, 'コウモリのいる面を描ける');
+    }
+    // ---- ばね（649面から） ----
+    if (T.LAST_STAGE >= 649) {
+      T.enterStage(649, false);
+      const shown649 = [...document.querySelectorAll('#help [data-from]')].filter(el => !el.hidden);
+      ok(S.mode === 'intro' && ovTitle.textContent.includes('ばね') && ovBtn.textContent.includes('649'), '649面の前に、ばねの説明が出る');
+      ok(shown649.length >= 1 && shown649.every(el => el.dataset.from === '649'), '説明ページの649面の項目（ばね）だけが出る');
+      T.startGame(649); S.mode = 'play'; away();
+      const springs = S.bricks.filter(b => b.spring);
+      ok(springs.length > 0 && springs.every(b => b.iron && b.hp > 0), '649面にばねがあって、割れない（クリアの数に入らない）');
+      ok(!T.stageDef(649).night, '649面は夜の面ではない（ばねの初登場なので分かりやすさ優先）');
+      const sp0 = springs[0];
+      T.damage(sp0, false);
+      ok(sp0.hp > 0 && S.bricks.includes(sp0), 'ばねは、ボールで当てても割れない');
+      T.damage(sp0, true, true);
+      ok(sp0.hp > 0, 'ばねは、爆風でも割れない');
+      // 当てたボールだけが SPRING_T 秒速くなる
+      const b = S.balls[0];
+      b.hold = 0; b.tubeT = 0;
+      T.bounceSpring(sp0, b);
+      ok(Math.abs(b.boostT - T.SPRING_T) < 1e-9, 'ばねに当てると、そのボールの速くなる時間が ' + T.SPRING_T + ' 秒になる');
+      const run = boosted => {
+        b.x = 200; b.y = 430; b.vx = 0; b.vy = -S.speed; b.boostT = boosted ? T.SPRING_T : 0;
+        const y0 = b.y;
+        T.physics(0.1);
+        return y0 - b.y;
+      };
+      const dFast = run(true), dNorm = run(false);
+      ok(dFast > dNorm * 1.1, 'ばねで速くなったボールは、ふつうより速く進む（' + dFast.toFixed(1) + ' vs ' + dNorm.toFixed(1) + '）');
+      b.boostT = T.SPRING_T;
+      T.physics(0.05);
+      ok(b.boostT < T.SPRING_T && b.boostT > 0, '速くなる時間は、たつにつれてへっていく');
+      let drew = true;
+      try { T.startGame(649); T.draw(); } catch (e) { drew = false; }
+      ok(drew, 'ばねのある面を描ける');
     }
     return log;
   });
