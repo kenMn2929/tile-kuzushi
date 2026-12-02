@@ -257,6 +257,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 .cap.bug{background:var(--bug);color:var(--board)}
 .cap.crow{background:#24272f;color:#f2efe6}
 .cap.eagle{background:#5b3a1e;color:#f4f1e8}
+.cap.owl{background:#4a3a5e;color:#f4e9c8}
 .cap.cannon{background:#7a5230;color:#f2efe6;border-radius:3px}
 .cap.king{background:var(--bug);color:var(--t-yamabuki)}
 .cap.queen{background:var(--t-fuji);color:var(--t-yamabuki);font-size:.62rem}
@@ -603,6 +604,18 @@ img{max-width:100%}
               <ul class="items one">
                 <li data-from="600"><span class="cap cannon">砲</span>{大砲|たいほう}。{割|わ}れず、{割|わ}らなくてもクリアできる。となりの{導火線|どうかせん}の{火|ひ}が{届|とど}くと、ワシへ{弾|たま}を1{発|ぱつ}{撃|う}つ。{弾|たま}はワシを{追|お}いかけて、かならず{当|あ}たる。1つの{大砲|たいほう}が{撃|う}てるのは1{回|かい}だけ。ワシは、{大砲|たいほう}のとなりの{導火線|どうかせん}は{切|き}らない</li>
                 <li data-from="600"><span class="cap eagle">鷲</span>ワシに{弾|たま}を3{回|かい}{当|あ}てると、やっつけてクリア。タイルは{全部|ぜんぶ}{割|わ}らなくてよい。のこり1{回|かい}になると、おこって{速|はや}く{飛|と}び、よく{下|お}りてくる。タイルを{全部|ぜんぶ}{割|わ}ると、{残|のこ}りの{大砲|たいほう}がまとめて{撃|う}つ</li>
+              </ul>
+            </div>
+            <div class="section group">
+              <p class="sub">ステージ697から（フクロウ）</p>
+              <ul class="items one">
+                <li data-from="697"><span class="cap owl">梟</span>フクロウ。{夜|よる}のステージに{出|で}てくる。ステージ699では、{上|うえ}を{飛|と}びまわり、ときどき{下|お}りてきて、{灯|あか}りのタイルを1{枚|まい}{消|け}していく（{消|き}えたタイルは{消|き}える）。ボールが{近|ちか}くを{通|とお}ると、ひるんで{上|うえ}へ{戻|もど}り、しばらく{下|お}りてこない。ボールをはね{返|かえ}さない。ステージ699では、まだやっつけられない</li>
+              </ul>
+            </div>
+            <div class="section group">
+              <p class="sub">ステージ700のフクロウ</p>
+              <ul class="items one">
+                <li data-from="700"><span class="cap owl">梟</span>フクロウにボールを3{回|かい}{当|あ}てると、やっつけてクリア。タイルは{全部|ぜんぶ}{割|わ}らなくてよい。ただし、{夜風|よかぜ}が{吹|ふ}いているあいだは、ボールが{流|なが}されてフクロウに{当|あ}たらない（フクロウの{目|め}が{閉|と}じて、{風|かぜ}の{筋|すじ}が{体|からだ}を{横切|よこぎ}る）。{風|かぜ}が{止|や}んだ{間|あいだ}に{当|あ}てよう。のこり1{回|かい}になると、おこって{速|はや}く{飛|と}ぶ。タイルを{全部|ぜんぶ}{割|わ}ると、フクロウは{逃|に}げていってクリアになる</li>
               </ul>
             </div>
             <div class="section group">
@@ -969,6 +982,8 @@ const STICK_PACE = {slow: 360, normal: 480, fast: 600};
 //   R 赤（さんご）  Y 黄（やまぶき）  G 緑（わかくさ）  A 青緑（あさぎ）  B 青（あい）  S 空色  P 桃色  V 紫（ふじ）  K 茶色（くるみ）
 // eagle: ワシ（597〜600面）。'shadow' 影が一度横切る  'pass' 上を一度通りかかり、スズメが逃げる  'hunt' 上を飛びまわって導火線を切る（やっつけられない）
 //   'boss' 'hunt' に大砲を合わせて、ワシに EAGLE_HP 回当てるとクリア（タイルは割り切らなくてよい）
+// owl: フクロウ（697〜700面。夜の面だけ）。'shadow' 影が一度横切る  'pass' 上を一度通りかかり、目が光る  'hunt' 上を飛びまわって灯りを消す（やっつけられない）
+//   'boss' 夜風が止んでいる間にボールを OWL_HP 回当てるとクリア（タイルは割り切らなくてよい）
 // crow: 数  カラス（559面から）。導火線のタイルを1枚くわえて、離れた空いたマスへ運んで置く。ボールが近くを通ると逃げて、くわえた導火線を近くに落とす
 // scene: 'sparrow'  面の始めに、上を歩く虫をスズメがくわえて飛んでいく（511面。見せるだけで、遊びには関わらない）
 // night: true  夜の面（601面から）。ときどき夜風（横風）が吹いて、ボールが風下へ流される（drawWind の上のコメント）。スズメとカラスは出さない
@@ -2693,6 +2708,22 @@ const STAGES7 = [
   {rows: ['..l..l..l..l..l..','....2y222y2......','....b....b.......','..2111111111112..','..2.....g.....2..','..2.....g.....2..','..2j....g....j2..','..2111111111112..','...q22222222q....','..2222222222222..','..2111111111112..','.....g.....g.....'],
    tint: ['.................','....G.GGG.G......','.................','..GGGGGGGGGGGGG..','..G...........G..','..G...........G..','..G...........G..','..GGGGGG.GGGGGG..','....GGGGGGGG.....','..GGGGGGGGGGGGG..','.................','.................'],
    night: true, firefly: 2, bat: 2},
+  // 月が出る（夜の面。ホタル2匹。三日月と星（灯り）、丘。フクロウの影が一度横切る）
+  {rows: ['..222.....','.22222.l..','22322.....','2222...l..','222.......','2222......','22322..l..','.22222....','..222.....','.22333322.','22g1111g22','...2..22..'],
+   tint: ['..YYY.....','.YYYYY....','YYYYY.....','YYYY......','YYY.......','YYYY......','YYYYY.....','.YYYYY....','..YYY.....','.GGGGGGG..','..........','...K..KK..'],
+   night: true, firefly: 2, owl: 'shadow'},
+  // 目が光る（夜の面。ホタル2匹。森の木々、暗がりで光る目（灯り）。フクロウが一度上を通りかかる）
+  {rows: ['.222..222.','22222.2222','.22322322.','..22ll22..','..222222..','...2222...','...2222...','.22322322.','.22222222.','.22333322.','..g....g..','...2..22..'],
+   tint: ['.GGG..GGG.','GGGGG.GGGG','.GGGGGGGG.','..GG..GG..','...GGGG...','....KK....','....KK....','.GGGGGGGG.','.GGGGGGGG.','.GGGGGGGG.','..........','...K..KK..'],
+   night: true, firefly: 2, owl: 'pass'},
+  // 灯りを消しに来る（夜の面。ホタル2匹。街灯と店。フクロウが灯りを消しに下りてくる。まだ倒せない）
+  {rows: ['.l.l.l.l..','.2.2.2.2..','.2.2.2.2..','.22222222.','22l3333l22','2223333222','2232223222','.23333332.','..233332..','..g....g..','...2..22..'],
+   tint: ['..........','.K.K.K.K..','.K.K.K.K..','.RRRRRRRR.','..........','.RRRRRRRR.','.RRRRRRRR.','.RRRRRRRR.','..RRRRRR..','..........','...K..KK..'],
+   night: true, firefly: 2, owl: 'hunt'},
+  // たたかう（夜の面。ホタル2匹。大木と巣。フクロウとたたかう。風が止んだ間にボールを3回当てるとクリア）
+  {rows: ['..222222..','.22222222.','2222222222','.22l22l22.','.22222222.','....22....','....22....','...2222...','..2333322.','..g....g..','...2..22..'],
+   tint: ['..GGGGGG..','.GGGGGGGG.','GGGGGGGGGG','.GG....GG.','.GGGGGGGG.','....KK....','....KK....','...KKKK...','..KKKKKK..','..........','...K..KK..'],
+   night: true, firefly: 2, owl: 'boss'},
 ];
 
 // pop は盤面に出る字。盤面にはふりがなを付けられないので ひらがなで書く
@@ -2833,6 +2864,10 @@ const INTROS = {
         text: 'ばねは{割|わ}れません。ボールが{当|あ}たると、そのボールが3{秒|びょう}のあいだ{速|はや}くなります。{速|はや}いボールはタイルをたくさん{割|わ}れますが、{板|いた}で{受|う}けるのも{難|むずか}しくなります。{当|あ}てるたびに、3{秒|びょう}を{数|かぞ}えなおします。'},
   633: {eyebrow: 'ステージ 633 から', title: '{風船|ふうせん}',
         text: '{風船|ふうせん}のタイルは1{回|かい}で{割|わ}れます。{上|うえ}のタイルが{割|わ}れて{上|うえ}が{空|あ}くと、{少|すこ}しゆれてから{上|うえ}へ{浮|う}いていきます。いちばん{上|うえ}の{行|ぎょう}か、{上|うえ}のタイルにつかえると{止|と}まります。ねらうタイルが{下|した}へ{下|お}りてくる{前|まえ}に、{風船|ふうせん}を{上|うえ}へ{逃|に}がしてしまうこともあるので、{割|わ}る{順番|じゅんばん}に{気|き}をつけてください。'},
+  697: {eyebrow: 'ステージ 697 から', title: 'フクロウ',
+        text: '{夜|よる}の{空|そら}に、{月|つき}が{出|で}ました。スズメたちをおそったワシとはちがう、{夜|よる}の{鳥|とり}がいるようです。タイルを{全部|ぜんぶ}{割|わ}るとクリアです。'},
+  700: {eyebrow: 'ステージ 700', title: 'フクロウとたたかう',
+        text: '7{周目|しゅうめ}の{最後|さいご}のステージです。フクロウは{上|うえ}を{飛|と}びまわっています。{夜風|よかぜ}が{吹|ふ}いているあいだは、ボールが{流|なが}されてフクロウに{当|あ}たりません。{風|かぜ}が{止|や}んだ{間|あいだ}にボールを{当|あ}ててください。3{回|かい}{当|あ}てると、やっつけてクリアです。タイルが{残|のこ}っていてもかまいません。'},
   501: {eyebrow: 'ステージ 501 から', title: 'ボーナスステージ',
         text: 'ステージ510までの10ステージは、ボーナスステージです。かたそうに{見|み}えても、{爆弾|ばくだん}や{鎖|くさり}、{火|ひ}のタイルがつながっていて、うまく{当|あ}てると{一気|いっき}に{割|わ}れます。どこに{当|あ}てればいいか、さがしてみてください。'},
 };
@@ -2853,6 +2888,9 @@ const STORY = {
   597: () => S.eagleSeen ? 'スズメたちが、{空|そら}を{見上|みあ}げてこわがっています。いまの{大|おお}きな{影|かげ}は、{何|なん}だろう。' : 'スズメたちが、{空|そら}を{見上|みあ}げてこわがっています。{何|なに}がいるのだろう。',
   598: () => S.eagleSeen ? 'いまの{大|おお}きな{鳥|とり}が{来|く}ると、スズメたちはみんな{逃|に}げていきました。' : '',
   599: () => 'ワシがおこっています。{次|つぎ}は{大砲|たいほう}を{撃|う}って、ワシをやっつけましょう。',
+  697: () => S.owlSeen ? '{月|つき}の{前|まえ}を、{大|おお}きな{影|かげ}が{横切|よこぎ}りました。' : '{空|そら}を{見上|みあ}げると、{月|つき}が{出|で}ています。',
+  698: () => S.owlSeen ? '{暗|くら}い{木|き}のあいだで、{目|め}が{光|ひか}りました。' : '',
+  699: () => 'フクロウがおこっています。{次|つぎ}は{風|かぜ}の{止|や}んだ{間|あいだ}にボールを{当|あ}てて、やっつけましょう。',
   616: () => 'どこかで、大きな{歯車|はぐるま}が{回|まわ}る{音|おと}がしました。',
   632: () => '{空|そら}から、{風船|ふうせん}が{降|ふ}ってきました。',
   640: () => '{暗|くら}いところで、はねの{音|おと}がしました。',
@@ -2960,7 +2998,7 @@ const S = {
   cleared: new Set(),
   bricks: [], rowMove: {}, colMove: {}, vband: [0, 0], particles: [], pops: [], items: [], banners: [], blasts: [],
   bugs: [], bugZone: {top: 0, bottom: 0}, thrower: null, flying: [], lasers: [], mists: [], warps: [], uzus: [], kazes: [], blinkT: 0,
-  keyCells: [], keyWait: [], globs: [], fires: [], fuses: [], waters: [], scene: null, fireflies: [], wind: null, sparrows: [], sparrowT: 0, bats: [], crows: [], eagle: null, shots: [], carrier: null, wallSide: 0, switchAuto: false, switchT: 0, chaining: false,
+  keyCells: [], keyWait: [], globs: [], fires: [], fuses: [], waters: [], scene: null, fireflies: [], wind: null, sparrows: [], sparrowT: 0, bats: [], crows: [], eagle: null, owl: null, shots: [], carrier: null, wallSide: 0, switchAuto: false, switchT: 0, chaining: false,
   kings: [], kingsGone: [], wave: 0, kingFrom: 0, kingSeen: false, chicks: [], hatched: 0, finaleQ: [], finaleT: 0, finaleN: 0, confetti: [],
   giftT: 0, stuckT: 0, assisted: false, guardNext: false, drop: 0, rise: false, lift: 0,
   balls: [], speed: 280, ballR: BALL_R,
@@ -3290,6 +3328,9 @@ function buildStage(n){
   S.eagle = def.eagle ? makeEagle(def.eagle) : null;
   S.eagleFrom = list.filter(needBreak).length;
   S.eagleSeen = false;
+  S.owl = def.owl ? makeOwl(def.owl) : null;
+  S.owlFrom = list.filter(needBreak).length;
+  S.owlSeen = false;
   S.shots = [];
   S.night = !!def.night;
   S.wind = S.night ? makeWind() : null;
@@ -3830,7 +3871,8 @@ function replaceKing(k, n){
 const kingName = k => k && k.joker ? 'むしJOKER' : k && k.queen ? 'むしQUEEN' : 'むしKING';
 const kingWho = k => k.joker ? 'joker' : k.queen ? 'queen' : 'king';
 // ワシとたたかう面（600面）も、やっつけるまでクリアにしない
-const kingAlive = () => S.kings.some(k => k.boss && k.hp > 0) || !!(S.eagle && S.eagle.kind === 'boss' && S.eagle.hp > 0);
+// フクロウとたたかう面（700面）も、やっつけるまでクリアにしない
+const kingAlive = () => S.kings.some(k => k.boss && k.hp > 0) || !!(S.eagle && S.eagle.kind === 'boss' && S.eagle.hp > 0) || !!(S.owl && S.owl.kind === 'boss' && S.owl.hp > 0);
 // ボールが当たる虫KINGか（通りかかる前と、やっつけたあとは当たらない）
 const kingHere = k => !!(k && k.state !== 'wait' && k.state !== 'down');
 const kingPhase = k => k.hp > k.ph2 ? 1 : k.hp > k.ph3 ? 2 : 3;
@@ -4259,7 +4301,7 @@ function stageClear(){
   saveBest();
   // 虫KINGをやっつけた面（100面と200面）と、虫QUEENをやっつけた面（300面）、2匹をやっつけた面（400面）、3匹をやっつけた面（500面）は、おめでとうの画面にする
   // できている最後の面（LAST_STAGE）も、全部クリアの画面にする
-  const lastOne = stageDef(S.stage).king === 'boss' || stageDef(S.stage).eagle === 'boss';
+  const lastOne = stageDef(S.stage).king === 'boss' || stageDef(S.stage).eagle === 'boss' || stageDef(S.stage).owl === 'boss';
   const allDone = S.stage === LAST_STAGE;
   const lap = lapOf(S.stage);
   sfx(lastOne || allDone ? 'fanfare' : 'clear');
@@ -4323,8 +4365,8 @@ function stageClear(){
     showOverlay({
       eyebrow: 'ステージ ' + S.stage + ' クリア',
       title: 'おめでとう！',
-      text: S.stage + 'ステージ、{全部|ぜんぶ}クリアです。\n' +
-        (lap === 7 && !lastOne ? '7{周目|しゅうめ}の{続|つづ}きは、これから{作|つく}ります。\n' : '') +
+      text: (lastOne && lap === 7 ? 'フクロウをやっつけました。\n' : '') +
+        S.stage + 'ステージ、{全部|ぜんぶ}クリアです。\n' +
         '{点数|てんすう} ' + fmt(S.score) + '\nいちばん{長|なが}い{連続|れんぞく} ' + S.maxCombo + '\n{最高|さいこう}{記録|きろく} ' + fmt(S.best) + '\n' +
         'クリアのごほうび +' + fmt(bonus),
       btn: 'タイトルへ',
@@ -4483,7 +4525,7 @@ for (let n = 1; n <= LAST_STAGE; n++) {
   b.append(num, mark);
   const def = stageDef(n);
   const marks = (def.move ? '↔' : '') + (def.vmove ? '↕' : '') + (def.loop ? '↻' : '') +
-    (def.king === 'boss' || def.eagle === 'boss' ? '王' : def.bug || def.thrower || def.carry || def.king ? '虫' : '') + (def.sparrow || def.crow || (def.eagle && def.eagle !== 'boss') ? '鳥' : '') + (def.bat ? '蝙' : '') + (def.night ? '夜' : '');
+    (def.king === 'boss' || def.eagle === 'boss' || def.owl === 'boss' ? '王' : def.bug || def.thrower || def.carry || def.king ? '虫' : '') + (def.sparrow || def.crow || (def.eagle && def.eagle !== 'boss') || (def.owl && def.owl !== 'boss') ? '鳥' : '') + (def.bat ? '蝙' : '') + (def.night ? '夜' : '');
   if (marks) {
     const mv = document.createElement('span'); mv.className = 'st-move';
     mv.textContent = marks;
@@ -4508,7 +4550,7 @@ function renderPicker(){
     const who = def.rush ? '虫KINGと虫QUEENと虫JOKER' : def.duo ? '虫KINGと虫QUEEN' : def.joker ? '虫JOKER' : def.queen ? '虫QUEEN' : '虫KING';
     const king = def.king === 'boss' ? '（' + who + 'とたたかう）' : def.king ? '（' + who + 'が出る）' : '';
     const birds = (def.sparrow ? '（スズメが出る）' : '') + (def.crow ? '（カラスが出る）' : '') +
-      (def.eagle === 'boss' ? '（ワシとたたかう）' : def.eagle === 'pass' || def.eagle === 'hunt' ? '（ワシが出る）' : '') + (def.bat ? '（コウモリが出る）' : '');
+      (def.eagle === 'boss' ? '（ワシとたたかう）' : def.eagle === 'pass' || def.eagle === 'hunt' ? '（ワシが出る）' : '') + (def.owl === 'boss' ? '（フクロウとたたかう）' : def.owl === 'pass' || def.owl === 'hunt' ? '（フクロウが出る）' : '') + (def.bat ? '（コウモリが出る）' : '');
     b.setAttribute('aria-label', 'ステージ' + n + (lapOf(n) > 1 ? '（' + lapOf(n) + '周目）' : '') + (def.night ? '（夜）' : '') + (def.firefly ? '（ホタルが出る）' : '') + moves + bugs + birds + king + (done ? '（クリア済み）' : ''));
   }
   if (S.mode === 'title' && !pickerEl.hidden) setText(ovBtn, 'ステージ ' + S.pick + ' から{始|はじ}める');
@@ -5697,6 +5739,7 @@ function physics(dt){
       if (b.tubeT > 0) break;
       hitBugs(b);
       hitBats(b);
+      hitOwl(b);
       if (hitKing(b) && S.mode !== 'play') return;
       warpBall(b);
       if (b.y - R > H) { lost = true; break; }
@@ -5887,7 +5930,7 @@ function update(dt){
   }
   // 時止め中は、動くタイルも虫も、まばたきタイルも止まる
   if ((S.mode === 'play' || S.mode === 'ready' || S.mode === 'title' || S.mode === 'intro') && S.stopT <= 0) {
-    moveRows(dt); moveCols(dt); turnKazes(dt); moveBugs(dt); moveFireflies(dt); moveSparrows(dt); moveBats(dt); moveCrows(dt); moveEagle(dt); moveThrower(dt); moveCarrier(dt); moveKing(dt); blink(dt);
+    moveRows(dt); moveCols(dt); turnKazes(dt); moveBugs(dt); moveFireflies(dt); moveSparrows(dt); moveBats(dt); moveCrows(dt); moveEagle(dt); moveOwl(dt); moveThrower(dt); moveCarrier(dt); moveKing(dt); blink(dt);
   }
   if ((S.mode === 'play' || S.mode === 'ready') && S.stopT <= 0) tickSwitch(dt);
   if (S.mode === 'play' || S.mode === 'ready') raiseWalls();
@@ -8173,6 +8216,287 @@ function drawEagle(){
     ctx.beginPath(); ctx.arc(q.x - 1.5, q.y - 1.5, 1.6, 0, Math.PI * 2); ctx.fill();
   }
 }
+// フクロウ（697〜700面。面の owl に書く。夜の面だけ）
+// OWL_K は絵の大きさ。ワシの作りを土台に、相手は夜風（B案。2026-12-02 にユーザーが決めた）
+// 'shadow'（697面）：割るタイルがはじめの OWL_AT まで減ると、大きな影が一度だけ盤面を横切る。遊びには関わらない
+// 'pass'（698面）：同じときに、フクロウが上を一度だけ通りかかる。通りかかると、暗がりで目が光る（STORY の一言が変わる）
+// 'hunt'（699面）：フクロウが上を行き来して、OWL_EVERY 秒ごとに灯り（l）を1枚消しに下りてくる（消えたタイルは消える。点は入らない）。
+//   動く行・動く列の灯りと、スズメがとまっている・虫に運ばれている灯りは消さない。
+//   ボールが近く（OWL_NEAR）を通ると「ホッホー」とひるんで上へ戻り、しばらく下りてこない。ボールははね返さない
+// 'boss'（700面）：フクロウが上を行き来する。夜風が吹いている間はボールが流されて当たらず（当たり判定をしない）、
+//   風が止んでいる間（静か＋知らせ）にボールが触れるとはね返して、OWL_HP 回当てるとやっつけてクリア（タイルが残っていてもよい）。
+//   のこり1回になるとおこって、速く飛ぶ。割るタイルがなくなったら、フクロウは逃げていってクリア
+// 「止」のあいだと、遊んでいないあいだは止まる。続きから遊ぶデータには入らない
+const OWL_AT = 0.6, OWL_Y = 40, OWL_K = 1.15, OWL_V = 80, OWL_PASS_V = 110, OWL_SHADOW_V = 150, OWL_DIVE_V = 210, OWL_UP_V = 160;
+const OWL_NEAR = 30, OWL_FIRST = 8, OWL_EVERY = 11, OWL_FLINCH = 7, OWL_HP = 3, OWL_R = 24, OWL_COOL = 1.2;
+function makeOwl(kind){
+  const fly = kind === 'hunt' || kind === 'boss';
+  return {kind, x: -70, y: OWL_Y, dir: 1, state: fly ? 'circle' : 'wait', t: OWL_FIRST, step: 0,
+    hp: kind === 'boss' ? OWL_HP : 0, br: null, hurtT: 0, coolT: 0, spin: 0};
+}
+const owlAngry = o => o.kind === 'boss' && o.hp === 1;
+// 夜風が吹いている間は、ボールはフクロウに当たらない
+const owlWindy = () => !!(S.wind && S.wind.phase === 'gust');
+// 消しに行く灯り
+function owlLamp(){
+  const [top, bottom] = S.vband;
+  const list = S.bricks.filter(b => b.lamp && b.hp > 0 && b.row >= 0 && !b.perched && !b.carried && !(b.slideT > 0) &&
+    !S.rowMove[b.row] && !(S.colMove[b.col] && b.row >= top && b.row <= bottom));
+  return list.length ? list[Math.floor(Math.random() * list.length)] : null;
+}
+function owlSnuff(br){
+  br.hp = 0;
+  shatter(br);
+  S.pops.push({x: br.x + br.w / 2, y: br.y + br.h / 2 + 4, text: 'ぷっ', t: 0, bad: true});
+  sfx('cut');
+  ui();
+  if (S.mode === 'play' && !S.bricks.some(needBreak) && !kingAlive()) stageClear();
+}
+function owlFlinch(o){
+  S.pops.push({x: o.x, y: o.y + 26, text: 'ホッホー', t: 0});
+  sfx('screech');
+  o.hurtT = 0.4;
+  o.coolT = 1;
+  o.t = Math.max(o.t, OWL_FLINCH);
+  if (o.state === 'dive') { o.state = 'up'; o.br = null; }
+}
+function owlHit(o){
+  o.hp--;
+  o.hurtT = 0.7;
+  o.coolT = OWL_COOL;
+  S.blasts.push({x: o.x, y: o.y, t: 0, size: 34, color: C['t-sango']});
+  const got = addScore(1000);
+  sfx('kinghit'); sfx('screech');
+  if (o.hp <= 0) {
+    o.state = 'down'; o.t = 1.8; o.br = null;
+    S.pops.push({x: o.x, y: o.y + 28, text: 'まいった +' + got, t: 0});
+    return;
+  }
+  S.pops.push({x: o.x, y: o.y + 28, text: 'ホー +' + got, t: 0});
+  if (o.state === 'dive') { o.state = 'up'; o.br = null; }
+  o.t = Math.max(o.t, OWL_FLINCH);
+  if (owlAngry(o)) banner('フクロウが おこった', 'あと1かい', C['t-sango']);
+  ui();
+}
+// 700面：風が止んでいる間にボールが触れると、はね返して当たる（吹いている間は、触れても当たらない）
+function hitOwl(b){
+  const o = S.owl;
+  if (!o || o.kind !== 'boss' || o.state === 'wait' || o.state === 'gone' || o.state === 'down') return;
+  if (o.coolT > 0 || owlWindy()) return;
+  const R = S.ballR, reach = OWL_R + R;
+  const dx = b.x - o.x, dy = b.y - o.y, d2 = dx * dx + dy * dy;
+  if (d2 >= reach * reach) return;
+  const d = Math.sqrt(d2);
+  let nx = d ? dx / d : 0, ny = d ? dy / d : 1;
+  if (o.y + ny * reach < R) {
+    // フクロウと上の壁のあいだにはボールが入らないので、上から重なったときは横へ押し出す（虫KINGと同じ）
+    nx = dx < 0 ? -1 : 1; ny = 0;
+    b.x = o.x + nx * Math.sqrt(Math.max(0, reach * reach - dy * dy));
+  } else {
+    b.x = o.x + nx * reach; b.y = o.y + ny * reach;
+  }
+  const v = b.vx * nx + b.vy * ny;
+  if (v < 0) { b.vx -= 2 * v * nx; b.vy -= 2 * v * ny; }
+  normalizeBall(b);
+  b.idle = 0;
+  owlHit(o);
+}
+function moveOwl(dt){
+  const o = S.owl;
+  if (!o) return;
+  o.step += dt;
+  if (S.mode !== 'play' || S.stopT > 0) return;
+  if (o.hurtT > 0) o.hurtT = Math.max(0, o.hurtT - dt);
+  if (o.coolT > 0) o.coolT = Math.max(0, o.coolT - dt);
+  if (o.state === 'gone') return;
+  if (o.state === 'wait') {
+    if (leftCount() > S.owlFrom * OWL_AT) return;
+    o.state = 'go';
+    o.x = o.kind === 'shadow' ? -150 : -70;
+    o.y = o.kind === 'shadow' ? H * 0.4 : OWL_Y + 4;
+    sfx(o.kind === 'shadow' ? 'swoop' : 'screech');
+    return;
+  }
+  if (o.state === 'go') {
+    o.x += (o.kind === 'shadow' ? OWL_SHADOW_V : OWL_PASS_V) * dt;
+    if (o.kind === 'shadow') o.y -= 14 * dt;
+    if (o.x > 0 && !S.owlSeen) S.owlSeen = true;
+    if (o.x > W + 160) o.state = 'gone';
+    return;
+  }
+  // ここからは 'hunt' と 'boss'
+  if (o.state === 'down') {
+    o.spin += dt * 7;
+    o.x += o.dir * 70 * dt; o.y -= 80 * dt;
+    o.t -= dt;
+    if (o.t <= 0) { o.state = 'gone'; stageClear(); }
+    return;
+  }
+  // 割るタイルがなくなったら、フクロウは逃げていってクリア
+  if (o.kind === 'boss' && !S.bricks.some(needBreak)) {
+    o.hp = 0; o.state = 'down'; o.t = 1.8;
+    S.pops.push({x: o.x, y: o.y + 28, text: 'にげていった', t: 0});
+    return;
+  }
+  // 699面：ボールが近くを通ると、ひるむ（700面は、近づいたボールがそのまま当たるので、ひるまない）
+  if (o.kind === 'hunt' && o.coolT <= 0 && S.balls.some(b => !(b.hold > 0) && !(b.tubeT > 0) && Math.hypot(b.x - o.x, b.y - o.y) < OWL_NEAR + S.ballR)) owlFlinch(o);
+  const angry = owlAngry(o);
+  if (o.state === 'circle') {
+    o.x += o.dir * OWL_V * (angry ? 1.5 : 1) * dt;
+    if (o.x > W - 40 && o.dir > 0) o.dir = -1;
+    if (o.x < 40 && o.dir < 0) o.dir = 1;
+    o.y = OWL_Y + Math.sin(o.step * 1.6) * 6;
+    if (o.kind === 'hunt') {
+      o.t -= dt;
+      if (o.t <= 0) {
+        o.br = owlLamp();
+        if (o.br) { o.state = 'dive'; sfx('swoop'); } else o.t = 2;
+      }
+    }
+    return;
+  }
+  if (o.state === 'dive') {
+    const br = o.br;
+    if (!br || br.hp <= 0 || br.perched || br.carried) { o.state = 'up'; o.br = null; o.t = Math.max(o.t, 2); return; }
+    if (sparrowToward(o, br.x + br.w / 2, br.y - 8, OWL_DIVE_V * (angry ? 1.3 : 1), dt)) {
+      owlSnuff(br);
+      o.br = null;
+      o.state = 'up';
+      o.t = OWL_EVERY;
+    }
+    return;
+  }
+  if (o.state === 'up' && sparrowToward(o, clamp(o.x, 40, W - 40), OWL_Y, OWL_UP_V, dt)) o.state = 'circle';
+}
+// フクロウの絵（右向きで書いて、dir で左右を返す）。丸い体、耳羽、大きな目。o.wind は風で目を閉じている。o.angry は眉がつり上がる。o.dizzy は目が×
+function drawOwlBird(x, y, dir, flap, o){
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(dir * OWL_K, OWL_K);
+  if (o.hurt) ctx.globalAlpha = 0.45 + 0.55 * Math.abs(Math.sin(S.time * 30));
+  // 羽（体の両側で、flap で上下する）
+  ctx.fillStyle = '#503722';
+  for (const side of [-1, 1]) {
+    ctx.save();
+    ctx.translate(side * 13, -2);
+    ctx.rotate(side * (0.5 - flap * 0.8));
+    ctx.beginPath(); ctx.ellipse(side * 6, 4, 11, 5, side * 0.5, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+  // 暗い画面でも見えるように、ふちどる
+  ctx.strokeStyle = 'rgba(205,214,228,.6)';
+  ctx.lineWidth = 2.4;
+  ctx.beginPath(); ctx.ellipse(0, 0, 15, 13, 0, 0, Math.PI * 2); ctx.stroke();
+  // 耳羽
+  ctx.fillStyle = '#6e4a2a';
+  for (const side of [-1, 1]) {
+    ctx.beginPath(); ctx.moveTo(side * 6, -10); ctx.lineTo(side * 11, -17); ctx.lineTo(side * 13, -9); ctx.closePath(); ctx.fill();
+  }
+  // 体
+  ctx.fillStyle = '#6e4a2a';
+  ctx.beginPath(); ctx.ellipse(0, 0, 15, 13, 0, 0, Math.PI * 2); ctx.fill();
+  // 腹
+  ctx.fillStyle = '#c8a06a';
+  ctx.beginPath(); ctx.ellipse(0, 5, 8.5, 7, 0, 0, Math.PI * 2); ctx.fill();
+  // 足
+  ctx.strokeStyle = '#e8b52d';
+  ctx.lineWidth = 2;
+  ctx.lineCap = 'round';
+  const fy = o.dive ? 16 : 13;
+  ctx.beginPath();
+  for (const side of [-1, 1]) { ctx.moveTo(side * 5, 11); ctx.lineTo(side * 6, fy); ctx.moveTo(side * 6, fy); ctx.lineTo(side * 9, fy + 1); ctx.moveTo(side * 6, fy); ctx.lineTo(side * 4, fy + 3); }
+  ctx.stroke();
+  // 目。風が吹いているあいだは閉じる（当たらない合図）。やっつけられたときは×
+  if (o.dizzy) {
+    ctx.strokeStyle = '#1a1208';
+    ctx.lineWidth = 1.5;
+    for (const side of [-1, 1]) {
+      ctx.beginPath(); ctx.moveTo(side * 6 - 3, -8); ctx.lineTo(side * 6 + 3, -2); ctx.moveTo(side * 6 + 3, -8); ctx.lineTo(side * 6 - 3, -2); ctx.stroke();
+    }
+  } else if (o.wind) {
+    ctx.strokeStyle = '#f4e9c8';
+    ctx.lineWidth = 1.8;
+    for (const side of [-1, 1]) {
+      ctx.beginPath(); ctx.moveTo(side * 6 - 4, -5); ctx.quadraticCurveTo(side * 6, -2.5, side * 6 + 4, -5); ctx.stroke();
+    }
+  } else {
+    for (const side of [-1, 1]) {
+      ctx.fillStyle = '#f7d54a';
+      ctx.beginPath(); ctx.arc(side * 6, -5, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#1a1208';
+      ctx.beginPath(); ctx.arc(side * 6 + (dir > 0 ? 1.4 : 1.4), -5, 2.3, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.85)';
+      ctx.beginPath(); ctx.arc(side * 6 + 1, -6.4, 0.9, 0, Math.PI * 2); ctx.fill();
+    }
+    if (o.angry) {
+      ctx.strokeStyle = '#2c1c0e';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(-11, -11); ctx.lineTo(-2, -8.5); ctx.moveTo(11, -11); ctx.lineTo(2, -8.5); ctx.stroke();
+    }
+  }
+  // くちばし（小さな三角）
+  ctx.fillStyle = '#f2b630';
+  ctx.beginPath(); ctx.moveTo(-2.6, -1); ctx.lineTo(2.6, -1); ctx.lineTo(0, 2.6); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+// 697面の影：上から見たフクロウの形を、盤面に大きくうすく落とす（丸い体と耳羽）
+function drawOwlShadow(x, y, t){
+  const s = reduceMotion.matches ? 1 : 0.85 + 0.15 * Math.sin(t * 3);
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.fillStyle = 'rgba(8,10,20,.36)';
+  ctx.beginPath(); ctx.ellipse(0, 0, 24, 16, 0, 0, Math.PI * 2); ctx.fill();
+  for (const side of [-1, 1]) {
+    ctx.beginPath(); ctx.moveTo(side * 10, -10); ctx.lineTo(side * 16, -20); ctx.lineTo(side * 20, -10); ctx.closePath(); ctx.fill();
+    ctx.save();
+    ctx.scale(1, side * s);
+    ctx.beginPath();
+    ctx.moveTo(10, -6); ctx.lineTo(0, -38); ctx.lineTo(-6, -72); ctx.lineTo(-13, -76); ctx.lineTo(-16, -66); ctx.lineTo(-22, -68);
+    ctx.lineTo(-24, -58); ctx.lineTo(-18, -34); ctx.lineTo(-10, -6);
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+  ctx.restore();
+}
+function drawOwl(){
+  const o = S.owl;
+  if (!o) return;
+  if (o.kind === 'shadow' && o.state === 'go') { drawOwlShadow(o.x, o.y, o.step); return; }
+  if (o.state === 'wait' || o.state === 'gone') return;
+  const still = reduceMotion.matches || S.stopT > 0;
+  const flap = still ? 0.4 : 0.5 + 0.5 * Math.sin(o.step * (o.state === 'circle' ? 5 : 9));
+  ctx.save();
+  if (o.state === 'down' && !reduceMotion.matches) { ctx.translate(o.x, o.y); ctx.rotate(Math.sin(o.spin) * 0.6); ctx.translate(-o.x, -o.y); }
+  drawOwlBird(o.x, o.y, o.dir, flap, {dive: o.state === 'dive', angry: owlAngry(o), hurt: o.hurtT > 0, dizzy: o.state === 'down', wind: owlWindy()});
+  ctx.restore();
+  // 夜風が吹いているあいだは、風の筋がフクロウの体を横切る（当たらない合図）
+  if (owlWindy() && (o.kind === 'boss' || o.kind === 'hunt')) {
+    const w = S.wind, dir = w.dir, k = windPower();
+    ctx.save();
+    ctx.strokeStyle = 'rgba(210,225,245,' + (0.35 + 0.45 * k) + ')';
+    ctx.lineWidth = 2;
+    ctx.lineCap = 'round';
+    for (let i = 0; i < 3; i++) {
+      const yy = o.y - 12 + i * 12, off = reduceMotion.matches ? 0 : (S.time * 160) % 26;
+      ctx.beginPath();
+      ctx.moveTo(o.x - dir * (30 + off * 0.3), yy);
+      ctx.quadraticCurveTo(o.x, yy - 3, o.x + dir * (30 + off * 0.3), yy);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  // 700面：あと何回当てればよいか（赤い丸。ワシと同じ）
+  if (o.kind === 'boss' && o.state !== 'down') {
+    for (let i = 0; i < OWL_HP; i++) {
+      ctx.beginPath();
+      ctx.arc(o.x + (i - (OWL_HP - 1) / 2) * 11, Math.max(6, o.y - 34), 3.6, 0, Math.PI * 2);
+      if (i < o.hp) { ctx.fillStyle = C['t-sango']; ctx.fill(); }
+      ctx.strokeStyle = 'rgba(255,255,255,.8)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+    }
+  }
+}
 function drawChicks(){
   for (const q of S.chicks) {
     ctx.save();
@@ -8413,6 +8737,7 @@ function draw(){
   drawBats();
   drawCrows();
   drawEagle();
+  drawOwl();
   drawWind();
   drawFireflies();
 
