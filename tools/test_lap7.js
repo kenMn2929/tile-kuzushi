@@ -21,7 +21,7 @@ const { chromium } = require('playwright');
     T.startGame(601);
     ok(T.COLS === 10, '7周目も10列');
     ok(Math.abs(T.dropSpeed(601) - 2.4) < 1e-9, '601面のタイルが下りてくる速さは、600面と同じ2.4');
-    if (T.LAST_STAGE >= 602) ok(T.dropSpeed(T.LAST_STAGE) > 2.4 && T.dropSpeed(T.LAST_STAGE) < 2.6, '601面から先は、少しずつ速くなる（699面で2.6）');
+    if (T.LAST_STAGE >= 602) ok(T.dropSpeed(602) > 2.4 && Math.abs(T.dropSpeed(699) - 2.6) < 1e-9, '601面から先は、少しずつ速くなる（699面で2.6）');
     // ---- 600面から601面へ ----
     const ovBtn = document.getElementById('ovBtn'), ovText = document.getElementById('ovText'), ovTitle = document.getElementById('ovTitle');
     T.enterStage(601, false);
@@ -282,6 +282,94 @@ const { chromium } = require('playwright');
       let drew = true;
       try { T.startGame(649); T.draw(); } catch (e) { drew = false; }
       ok(drew, 'ばねのある面を描ける');
+    }
+    // ---- フクロウ（697面から） ----
+    if (T.LAST_STAGE >= 700) {
+      // 697面：影が一度横切る
+      T.enterStage(697, false);
+      const shown697 = [...document.querySelectorAll('#help [data-from]')].filter(el => !el.hidden);
+      ok(S.mode === 'intro' && ovTitle.textContent.includes('フクロウ') && ovBtn.textContent.includes('697'), '697面の前に、フクロウの説明が出る');
+      ok(shown697.length >= 1 && shown697.every(el => el.dataset.from === '697'), '説明ページの697面の項目（フクロウ）だけが出る');
+      T.startGame(697); S.mode = 'play'; away();
+      ok(S.night && S.owl && S.owl.kind === 'shadow' && S.owl.state === 'wait', '697面は夜の面で、フクロウの影はまだ来ない');
+      // 割るタイルを OWL_AT まで減らすと、影が横切る（タイルを直接数えて減らす）
+      let guard = 0;
+      const breakable = () => S.bricks.filter(b => b.hp > 0).length;
+      const from = S.owlFrom;
+      for (const b of S.bricks) { if (guard++ > 200) break; if (breakable() <= from * 0.6) break; if (b.hp > 0 && !b.lamp && !b.iron) b.hp = 0; }
+      for (let i = 0; i < 60 && S.owl.state === 'wait'; i++) T.moveOwl(1 / 60);
+      ok(S.owl.state === 'go' || S.owlSeen, '697面：タイルが減ると、フクロウの影が横切りはじめる');
+      for (let i = 0; i < 60 * 8 && S.owl.state === 'go'; i++) T.moveOwl(1 / 60);
+      ok(S.owl.state === 'gone' && S.owlSeen, '697面：影は一度横切って、いなくなる');
+      let drew = true;
+      try { T.startGame(697); T.draw(); } catch (e) { drew = false; }
+      ok(drew, '697面を描ける');
+      // 698面：一度通りかかる
+      T.startGame(698); S.mode = 'play'; away();
+      ok(S.owl && S.owl.kind === 'pass', '698面は、フクロウが通りかかる面');
+      for (const b of S.bricks) { if (S.bricks.filter(q => q.hp > 0).length <= S.owlFrom * 0.6) break; if (b.hp > 0 && !b.iron) b.hp = 0; }
+      for (let i = 0; i < 60 * 10 && S.owl.state !== 'gone'; i++) T.moveOwl(1 / 60);
+      ok(S.owlSeen && S.owl.state === 'gone', '698面：フクロウが一度上を通りかかる');
+      // 699面：灯りを消しに来る
+      T.startGame(699); S.mode = 'play'; away();
+      ok(S.owl && S.owl.kind === 'hunt' && S.owl.state === 'circle', '699面は、フクロウが飛びまわる面');
+      const lamps0 = S.bricks.filter(b => b.lamp && b.hp > 0).length;
+      ok(lamps0 >= 5, '699面には、消される灯りが' + lamps0 + '枚ある');
+      let snuffed = false;
+      for (let i = 0; i < 60 * 40 && !snuffed; i++) {
+        // ボールは遠くに置いて、ひるませない
+        away();
+        T.moveOwl(1 / 60);
+        if (S.bricks.filter(b => b.lamp && b.hp > 0).length < lamps0) snuffed = true;
+      }
+      ok(snuffed, '699面：フクロウが下りてきて、灯りを1枚消す');
+      ok(S.mode === 'play', '699面：灯りを消されても、面は続く（詰まらない）');
+      // ボールが近くを通ると、ひるんで下りてこなくなる
+      T.startGame(699); S.mode = 'play';
+      const o9 = S.owl;
+      o9.state = 'circle'; o9.t = 0.5; o9.coolT = 0;
+      const b9 = S.balls[0];
+      b9.hold = 0; b9.tubeT = 0; b9.x = o9.x; b9.y = o9.y + 10; b9.vx = 0; b9.vy = -S.speed;
+      T.moveOwl(1 / 60);
+      ok(o9.t >= T.OWL_EVERY || o9.state === 'up' || o9.hurtT > 0, '699面：ボールが近くを通ると、フクロウがひるむ');
+      // 700面：ボス戦（夜風方式）
+      T.enterStage(700, false);
+      ok(S.mode === 'intro' && ovTitle.textContent.includes('フクロウとたたかう'), '700面の前に、フクロウとたたかう説明が出る');
+      const shown700 = [...document.querySelectorAll('#help [data-from]')].filter(el => !el.hidden);
+      ok(shown700.length >= 1 && shown700.every(el => el.dataset.from === '700'), '説明ページの700面の項目（フクロウ戦）だけが出る');
+      T.startGame(700); S.mode = 'play'; away();
+      const o = S.owl;
+      ok(S.night && o && o.kind === 'boss' && o.hp === T.OWL_HP && o.state === 'circle', '700面は夜の面で、フクロウが飛びまわり、あと' + T.OWL_HP + '回当てればよい');
+      // 風が吹いている間は、ボールが触れても当たらない
+      S.wind.phase = 'gust'; S.wind.t = 1;
+      o.x = 240; o.y = 40; o.coolT = 0;
+      const b = S.balls[0];
+      b.hold = 0; b.tubeT = 0; b.x = o.x; b.y = o.y + 30; b.vx = 0; b.vy = -S.speed;
+      T.hitOwl(b);
+      ok(o.hp === T.OWL_HP, '700面：夜風が吹いている間は、ボールが触れても当たらない');
+      // 風が止んでいる間は当たる
+      S.wind.phase = 'calm'; S.wind.t = 5;
+      b.x = o.x; b.y = o.y + 30; b.vx = 0; b.vy = -S.speed;
+      T.hitOwl(b);
+      ok(o.hp === T.OWL_HP - 1 && b.vy > 0, '700面：風が止んでいる間は、ボールが当たってはね返る');
+      // 知らせ（warn）の間も当たる
+      S.wind.phase = 'warn'; S.wind.t = 1;
+      o.coolT = 0;
+      b.x = o.x; b.y = o.y + 30; b.vx = 0; b.vy = -S.speed;
+      T.hitOwl(b);
+      ok(o.hp === T.OWL_HP - 2, '700面：風の知らせの間も当たる');
+      ok(o.hp === 1, '700面：のこり1回になった');
+      // 3回目で倒れて、クリアになる
+      S.wind.phase = 'calm'; S.wind.t = 5;
+      o.coolT = 0;
+      b.x = o.x; b.y = o.y + 30; b.vx = 0; b.vy = -S.speed;
+      T.hitOwl(b);
+      ok(o.hp === 0 && o.state === 'down', '700面：3回当てると、フクロウがやっつけられる');
+      for (let i = 0; i < 60 * 4 && S.mode === 'play'; i++) { away(); T.moveOwl(1 / 60); }
+      ok(S.mode === 'clear' || S.owl.state === 'gone', '700面：やっつけるとクリアになる');
+      let drew700 = true;
+      try { T.startGame(700); S.wind.phase = 'gust'; T.draw(); } catch (e) { drew700 = false; }
+      ok(drew700, '700面（風が吹いているところ）を描ける');
     }
     return log;
   });
