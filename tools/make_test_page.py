@@ -8,8 +8,8 @@ src_path = os.path.join(here, '..', 'index.html')
 out_dir = sys.argv[1] if len(sys.argv) > 1 else '.'
 s = open(src_path, encoding='utf-8').read()
 hook = """
-window.__T = {S, stageClear, update, loadStage, startGame, startStage, launch, stageDef, applyItem, enterStage, freeCell, LAST_STAGE, LAP5_FROM, LAP6_FROM, LAP7_FROM, lightUp, updateWind, windPower, WIND_FIRST, WIND_WARN, WIND_GUST, moveFireflies, lapOf, dropSpeed, stageSpeed,
-  damage, updateFires, updateFuses, updateWaters, updateTimers, TIMER_T, fallRocks, ROCK_WAIT, ROCK_STEP, floatBalloons, BALLOON_WAIT, bounceSpring, SPRING_T, SPRING_K, physics, moveSparrows, moveBats, BAT_STAY, hitBats, moveCrows, crowSpot, burnFuse, moveEagle, eagleFuse, fireCannon, EAGLE_HP, EAGLE_FLINCH, moveOwl, hitOwl, owlLamp, OWL_HP, OWL_EVERY, pickItem, itemNo, ITEMS, W, H, PADDLE_Y, draw, showHelp, showTitle, setPick, goTitle,
+window.__T = {S, stageClear, update, loadStage, startGame, startStage, launch, stageDef, applyItem, enterStage, freeCell, LAST_STAGE, LAP5_FROM, LAP6_FROM, LAP7_FROM, LAP8_FROM, lightUp, updateWind, windPower, WIND_FIRST, WIND_WARN, WIND_GUST, moveFireflies, lapOf, dropSpeed, stageSpeed,
+  damage, updateFires, updateFuses, updateWaters, updateTimers, TIMER_T, fallRocks, ROCK_WAIT, ROCK_STEP, floatBalloons, BALLOON_WAIT, bounceSpring, SPRING_T, SPRING_K, physics, moveSparrows, moveBats, BAT_STAY, hitBats, moveCrows, crowSpot, burnFuse, moveEagle, eagleFuse, fireCannon, EAGLE_HP, EAGLE_FLINCH, moveOwl, hitOwl, owlLamp, OWL_HP, OWL_EVERY, shellOpen, SHELL_CYCLE, SHELL_OPEN, inSeaweed, SEAWEED_K, spawnBubbleUp, updateBubblesUp, flowSands, updateSands, moveFishes, moveCrabs, hitCrabs, makeOcto, moveOcto, hitOcto, octoExposed, OCTO_HP, pickItem, itemNo, ITEMS, W, H, PADDLE_Y, draw, showHelp, showTitle, setPick, goTitle,
   get onPrimary(){ return onPrimary; }, get COLS(){ return COLS; }, get BRICK_W(){ return BRICK_W; }};
 if (window.claude && window.claude.hot && typeof window.claude.hot.snapshot === 'function') {"""
 old = "\nif (window.claude && window.claude.hot && typeof window.claude.hot.snapshot === 'function') {"
