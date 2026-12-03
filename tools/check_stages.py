@@ -1,4 +1,4 @@
-# 5周目（STAGES5）と6周目（STAGES6）と7周目（STAGES7）の面の並べ方を調べる。使い方：python3 tools/check_stages.py [index.html]
+# 5周目（STAGES5）と6周目（STAGES6）と7周目（STAGES7）と8周目（STAGES8）の面の並べ方を調べる。使い方：python3 tools/check_stages.py [index.html]
 # 調べること：
 #   - 壁がどちらの向きでも、割るタイルに下から届くか（いちばん上の行の空きに届けば、上からも届くものとする）（鍵に全部届く面は、錠を開いたものとして調べる）。スイッチに下から当てられるか（ボールが閉じこめられないか）
 #   - 動く行・動く列（の動く範囲）に、置いてはいけないものがないか
@@ -39,6 +39,7 @@ else:
     defs = [(401 + i, d) for i, d in enumerate(stage_defs('STAGES5'))]
     defs += [(501 + i, d) for i, d in enumerate(stage_defs('STAGES6'))]
     defs += [(601 + i, d) for i, d in enumerate(stage_defs('STAGES7'))]
+    defs += [(701 + i, d) for i, d in enumerate(stage_defs('STAGES8'))]
 ok = True
 stats = {'top': 0, 'bottom': 0, 'sym': 0, 'frame': 0}
 for n, (rows_s, rest) in defs:
@@ -52,7 +53,7 @@ for n, (rows_s, rest) in defs:
     for r, row in enumerate(rows):
         if len(row) != Cn: print(n, 'row length', r, row); ok = False
         for c, ch in enumerate(row):
-            if ch in '+-sSwoOnNdexXveLJkhci~W@Clqbj' and (r in moving or inv(r, c)):
+            if ch in '+-sSwoOnNdexXveLJkhci~W@ClqbjDEFG' and (r in moving or inv(r, c)):
                 print(n, 'fixed thing in moving row/col', r, c, ch); ok = False
             if ch in 'xX':
                 for rr in (r - 1, r + 1):
@@ -130,11 +131,11 @@ for n, (rows_s, rest) in defs:
             for c, ch in enumerate(gr):
                 if ch == '.': continue
                 if ch != '$': print(n, 'bad gold letter', r, c, ch); ok = False
-                elif c < len(row) and row[c] in '.+-sS#wxXoOLJiCqj': print(n, 'gold on a cell without a breakable tile', r, c); ok = False
-    tiles = sum(1 for row in rows for ch in row if ch not in '.+-sS#wxXoOiCqj')
+                elif c < len(row) and row[c] in '.+-sS#wxXoOLJiCqjE': print(n, 'gold on a cell without a breakable tile', r, c); ok = False
+    tiles = sum(1 for row in rows for ch in row if ch not in '.+-sS#wxXoOiCqjE')
     # 割れないもの（スイッチ・壁・鉄・錠・筒）は、割るタイルのいちばん下の行より下に置かない
-    low_tile = max(r for r, row in enumerate(rows) if any(ch not in '.+-sS#wxXoOLJiCqj' for ch in row))
-    low_hard = max([r for r, row in enumerate(rows) if any(ch in '+-sS#LJiCqj' for ch in row)] or [-1])
+    low_tile = max(r for r, row in enumerate(rows) if any(ch not in '.+-sS#wxXoOLJiCqjE' for ch in row))
+    low_hard = max([r for r, row in enumerate(rows) if any(ch in '+-sS#LJiCqjE' for ch in row)] or [-1])
     # 6周目のボーナスステージ（501〜510面）は、きっかけのタイルだけ下から当てられるように、いちばん下に鉄の机や土台を置いてよい
     if low_hard > low_tile and not (isinstance(n, int) and 501 <= n <= 510):
         print(n, 'unbreakable below lowest tile row', low_hard, '>', low_tile); ok = False
