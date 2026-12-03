@@ -18,7 +18,7 @@
 - 絵と仕掛けを決めて下書き（JSON）を書くのは自分でやる。**難しさを合わせる試し打ちは、手伝い役の `stage-tuner`（Sonnet）にまかせる**（Agent の subagent_type に `stage-tuner`）。下書きのファイルと、どこは変えてよいか（絵の形・仕掛け）、3にしてよい場所をそえて渡す。戻ってくるのは結果の表だけ
 - 手伝い役は、色を見せたいところも3（黒）にしてしまうことがある。戻ってきた形の tint と rows を見くらべて、色が消えたところは自分で2に戻して測りなおす（601〜608面では602面の海に映る夕日と603面のはんぺん）
 - 試し打ちは `node tools/tune.js 作業用フォルダ 回数 下書き.json ...`。並べ方のチェックと自動プレイを並べて流し、1面1行の表を出す（8面128回で15秒ほど）。下書きのかわりに面の番号を書くと、いまの面を測る
-- 決まった下書きは `python3 tools/add_stage.py 下書き.json 'コメント' ...` で、いちばん後ろの周の面（9周目は `STAGES9`。801面を作るときに直す）の最後に書き足す
+- 決まった下書きは `python3 tools/add_stage.py 下書き.json 'コメント' ...` で、9周目の面（`STAGES9`）の最後に書き足す
 - index.html は大きい（9000行をこえた）。読むときは grep で場所をしぼって、その前後だけ読む。下の「コードの場所」を使う
 - 8面を並べた画像は、撮ってユーザーに送るだけにして、自分では開かない（絵の形は、下書きの rows と tint で確かめる）
 - 作業用フォルダは、セッションのスクラッチパッドに作る（リポジトリの中に作らない）
@@ -111,6 +111,7 @@
 ```sh
 python3 tools/make_test_page.py 作業用フォルダ       # index.html を変えたら作りなおす（tune.js は自分で作りなおす）
 python3 tools/check_stages.py                      # 並べ方（最後に ok）。下書きは --draft 下書き.json
+node tools/test_lap9.js 作業用フォルダ              # 9周目の動き（最後に all OK）。周の決まり、800面から801面へ、氷
 node tools/test_lap8.js 作業用フォルダ              # 8周目の動き（最後に all OK）。周の決まり、貝、魚、海藻、砂、カニ、泡、大ダコ
 node tools/test_lap7.js 作業用フォルダ              # 7周目の動き（最後に all OK）。周の決まり、夜の面（夜風）、灯り、ホタル
 node tools/test_lap6.js 作業用フォルダ              # 6周目の動き（all OK）
@@ -144,6 +145,7 @@ python3 tools/grid.py 画像フォルダ 出力.png 601:絵の名前 602:...   #
 - 貝（`D`）：`b.shell`、`shellOpen`（`SHELL_CYCLE` 3.5秒周期で開閉。閉じている間は `damage` で鉄と同じ）、色 `t-kai`、説明は701面から。海藻（`E`）：`b.seaweed`（鉄扱いでクリアの数に入らない。`hitBricks` では通りぬけ、`physics` で `inSeaweed` の間 `SEAWEED_K` 0.8倍）、色 `t-kaiso`。砂（`F`）：`b.sand`、`flowSands`・`updateSands`（下や斜め下の空いたマスへ流れる）、色 `t-suna`。泡（`G`）：`b.bubbleT`、`spawnBubbleUp`・`updateBubblesUp`（泡が真上へ昇り、はじめに当たったタイルを1回たたく）、色 `t-awa`
 - 魚の群れ：`S.fishes`・`makeFishes`・`moveFishes`・`drawFishes`。面のキー `fish`。飾りでボールははね返さない。カニ：`S.crabs`・`makeCrabs`・`moveCrabs`・`hitCrabs`（いちばん下の行のタイルの上を横歩き。ボールをはね返し、当たると2秒甲羅に隠れて止まり、その間ははね返さない）。面のキー `crab`
 - 大ダコ：`S.octo`・`makeOcto`・`moveOcto`・`hitOcto`・`octoExposed`（割るタイルがはじめの半分以下になると体が出てくる）、`OCTO_` の数。面のキー `octo`（'shadow'/'pass'/'hunt'/'boss'）。800面でタイルを割り切ると逃げてクリア
+- 氷（`I`）：`b.ice`、`slideIce`（空いたマスが続くかぎりすべらせる。`hitBricks` で、はね返したあと・`damage` の前に呼ぶ。はじめの1回だけ）、色 `t-kori`、霧で `soften` するとすべらなくなる。説明は801面から
 - フクロウ：`S.owl`・`makeOwl`・`moveOwl`・`hitOwl`（風が止んだ間だけ当たる）・`owlLamp`・`owlSnuff`（灯りを消す）・`drawOwl`、`OWL_` の数。面のキー `owl`（'shadow'/'pass'/'hunt'/'boss'）。夜の面だけ。700面でタイルを割り切ると逃げてクリア
 - 説明：面の前 `const INTROS`、説明ページ `<div class="section" id="help"`（`data-from` は、はじめて出る面）、クリアの一言 `const STORY`、周の終わり `stageClear`
 - ステージ一覧の印：`st-move`（「虫」「鳥」「夜」など）

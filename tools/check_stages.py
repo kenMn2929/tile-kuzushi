@@ -1,4 +1,4 @@
-# 5周目（STAGES5）と6周目（STAGES6）と7周目（STAGES7）と8周目（STAGES8）の面の並べ方を調べる。使い方：python3 tools/check_stages.py [index.html]
+# 5周目（STAGES5）と6周目（STAGES6）と7周目（STAGES7）と8周目（STAGES8）と9周目（STAGES9）の面の並べ方を調べる。使い方：python3 tools/check_stages.py [index.html]
 # 調べること：
 #   - 壁がどちらの向きでも、割るタイルに下から届くか（いちばん上の行の空きに届けば、上からも届くものとする）（鍵に全部届く面は、錠を開いたものとして調べる）。スイッチに下から当てられるか（ボールが閉じこめられないか）
 #   - 動く行・動く列（の動く範囲）に、置いてはいけないものがないか
@@ -40,6 +40,7 @@ else:
     defs += [(501 + i, d) for i, d in enumerate(stage_defs('STAGES6'))]
     defs += [(601 + i, d) for i, d in enumerate(stage_defs('STAGES7'))]
     defs += [(701 + i, d) for i, d in enumerate(stage_defs('STAGES8'))]
+    defs += [(801 + i, d) for i, d in enumerate(stage_defs('STAGES9'))]
 ok = True
 stats = {'top': 0, 'bottom': 0, 'sym': 0, 'frame': 0}
 for n, (rows_s, rest) in defs:
@@ -53,7 +54,7 @@ for n, (rows_s, rest) in defs:
     for r, row in enumerate(rows):
         if len(row) != Cn: print(n, 'row length', r, row); ok = False
         for c, ch in enumerate(row):
-            if ch in '+-sSwoOnNdexXveLJkhci~W@ClqbjDEFG' and (r in moving or inv(r, c)):
+            if ch in '+-sSwoOnNdexXveLJkhci~W@ClqbjDEFGI' and (r in moving or inv(r, c)):
                 print(n, 'fixed thing in moving row/col', r, c, ch); ok = False
             if ch in 'xX':
                 for rr in (r - 1, r + 1):
