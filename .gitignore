@@ -1,0 +1,7 @@
+# 認証情報を含みうるローカル設定・環境ファイル（公開リポジトリへの混入防止）
+.claude/settings.local.json
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
